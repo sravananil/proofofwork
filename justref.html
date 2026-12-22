@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chakali Anil Kumar | Software Engineer &amp; AI Systems Architect</title>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#0066FF',
+              darkblue: '#0052CC',
+              navy: '#002B7F',
+              charcoal: '#111111',
+              muted: '#6B7280',
+              border: '#E5E7EB',
+              subtle: '#F9FAFB'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            script: ['"Caveat"', '"Reenie Beanie"', 'cursive'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts: Inter, Plus Jakarta Sans, Caveat & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Core Layout Styles -->
+<style data-purpose="architectural-canvas">
+    body {
+      background-color: #FAFAFB;
+      color: #111111;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    /* Architectural geometry background accents */
+    .bg-grid-subtle {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    }
+
+    .diagonal-line {
+      position: absolute;
+      width: 1px;
+      height: 140%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.01) 100%);
+      transform: rotate(28deg);
+      pointer-events: none;
+    }
+
+    .signature-script {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* SVG POW Trajectory Animation styling */
+    #pow-trajectory-path {
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 2400;
+      transition: stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #pow-trajectory-path.drawn {
+      stroke-dashoffset: 0;
+    }
+    #pow-arrowhead {
+      opacity: 0;
+      transition: opacity 0.3s ease 1.7s, transform 0.4s ease 1.7s;
+      transform-origin: 218px 42px;
+    }
+    #pow-arrowhead.drawn {
+      opacity: 1;
+      animation: gentle-pulse 1.8s infinite 2s ease-in-out;
+    }
+    @keyframes gentle-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+    .pow-highlight {
+      box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.35), 0 0 20px rgba(0, 102, 255, 0.25);
+      border-radius: 9999px;
+      transition: all 0.3s ease;
+    }
+
+    /* Strict technical scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAFAFB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1D5DB;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9CA3AF;
+    }
+  </style>
+</head>
+<body class="bg-[#FAFAFB] text-[#111111] antialiased relative">
+<!-- Architectural Background Vector Lines -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-70">
+<div class="diagonal-line top-[-20%] right-[38%]"></div>
+<div class="diagonal-line top-[-10%] right-[32%]"></div>
+</div>
+<!-- Dynamic Overlay Canvas for POW Trajectory Path -->
+<div class="fixed inset-0 pointer-events-none z-40 hidden md:block" id="pow-svg-overlay">
+<svg class="w-full h-full" id="pow-trajectory-svg" preserveaspectratio="none" viewbox="0 0 1440 900">
+<defs>
+<filter height="140%" id="blue-glow" width="140%" x="-20%" y="-20%">
+<fegaussianblur result="blur" stddeviation="3"></fegaussianblur>
+<femerge>
+<femergenode in="blur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Trajectory Path dynamically re-calculated or styled -->
+<path d="M 850 780 C 1320 760, 1400 500, 1380 260 C 1360 80, 520 80, 218 46" fill="none" filter="url(#blue-glow)" id="pow-trajectory-path" stroke="#002B7F" stroke-dasharray="10 5" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Arrowhead pointing straight at the POW nav item -->
+<g id="pow-arrowhead">
+<circle cx="218" cy="46" fill="#0066FF" r="6"></circle>
+<polygon fill="#002B7F" points="214,46 226,39 226,53"></polygon>
+</g>
+</svg>
+</div>
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-[#FAFAFB]/95 backdrop-blur-md border-b border-brand-border/70 transition-all duration-200" id="main-header">
+<nav aria-label="Primary Navigation" class="max-w-[1700px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+<!-- Logo: Geometric CK -->
+<a aria-label="Chakali Anil Kumar Home" class="flex items-center gap-1 group" href="#hero">
+<span class="text-2xl font-black tracking-tighter text-black select-none group-hover:text-brand-blue transition-colors">
+          CK
+        </span>
+</a>
+<!-- Center Navigation Links -->
+<div class="hidden md:flex items-center gap-8 text-[13px] font-semibold tracking-wider text-neutral-800">
+<!-- Active link with bottom border -->
+<a class="relative py-1 text-black font-bold after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-brand-blue" href="#hero">
+          Home
+        </a>
+<!-- Proof of work with arrow -->
+<div class="relative group" id="nav-pow-item">
+<a class="flex items-center gap-1 px-2.5 py-1 text-neutral-900 font-bold hover:text-brand-blue transition-colors rounded-full" href="#opticglide">
+<span class="tracking-wide">POW</span>
+<span class="text-[10px] transform group-hover:translate-y-0.5 transition-transform">▾</span>
+</a>
+<!-- Tooltip badge -->
+<span class="absolute top-full left-1/2 -translate-x-1/2 mt-1 hidden group-hover:inline-block px-2 py-0.5 bg-black text-white text-[10px] font-mono uppercase tracking-widest rounded whitespace-nowrap shadow-sm">
+            Proof of Work
+          </span>
+</div>
+<a class="hover:text-brand-blue transition-colors" href="#what-i-do">WHAT I DO</a>
+<a class="hover:text-brand-blue transition-colors" href="#capabilities">CAPABILITIES</a>
+<a class="hover:text-brand-blue transition-colors" href="#experience">EXPERIENCE</a>
+<a class="hover:text-brand-blue transition-colors" href="#credentials">CEP &amp; ACH</a>
+<a class="hover:text-brand-blue transition-colors" href="#projects">PROJECTS</a>
+<a class="hover:text-brand-blue transition-colors" href="#contact">Contact Me</a>
+</div>
+<!-- Right Controls: Light Mode Toggle & CTA -->
+<div class="flex items-center gap-4">
+<!-- Theme toggle icon (Sun) -->
+<button aria-label="Toggle display lighting" class="p-2 text-neutral-700 hover:text-black hover:bg-neutral-100 rounded-full transition-all" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="5"></circle>
+<path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Let's Connect Pill CTA -->
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-black text-[13px] font-medium text-black hover:bg-black hover:text-white transition-all duration-200" href="#contact">
+<span>Let's Connect</span>
+<span class="text-sm font-sans">→</span>
+</a>
+</div>
+</nav>
+</header>
+<!-- END: MainHeader -->
+<main class="relative z-10">
+<!-- BEGIN: HeroSection (Exact Match to Reference Hero) -->
+<section class="relative min-h-[calc(100vh-80px)] flex flex-col justify-between pt-8 pb-12 lg:pt-14 px-6 lg:px-12 max-w-[1700px] mx-auto overflow-hidden" id="hero">
+<!-- Architectural split grid: Text Content & Portrait -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center flex-grow">
+<!-- Left Hero Content Column (approx 6 cols) -->
+<div class="lg:col-span-6 z-10 max-w-2xl lg:max-w-none pr-0 lg:pr-6">
+<!-- Category Monospace Tracker -->
+<div class="text-[12px] md:text-[13px] font-bold tracking-[0.22em] text-neutral-600 uppercase mb-4">
+            SOFTWARE ENGINEER • AI ENTHUSIAST • PROBLEM SOLVER
+          </div>
+<!-- Headline Stack -->
+<div class="space-y-0 relative mb-6">
+<!-- Hi I'm text -->
+<p class="text-3xl md:text-4xl font-serif font-light text-neutral-900 tracking-tight">
+              Hi I'm
+            </p>
+<!-- Script Chakali in Signature Royal Blue -->
+<div class="relative -mt-2 -mb-2">
+<span class="signature-script text-[5.5rem] md:text-[7.2rem] leading-[1.0] text-[#0066FF] font-bold tracking-normal inline-block select-none transform -rotate-1">
+                Chakali
+              </span>
+</div>
+<!-- Monumental Bold Anil Kumar -->
+<h1 class="text-5xl sm:text-6xl md:text-[5.5rem] font-black tracking-[-0.04em] text-black leading-[0.95] font-display">
+              Anil Kumar
+            </h1>
+</div>
+<!-- Academic & Professional Synopsis -->
+<div class="space-y-3 text-neutral-600 text-sm md:text-base leading-relaxed max-w-xl font-normal mb-8">
+<p>
+              Computer Science &amp; Engineering (AI) student at G. Pullaiah College of Engineering and Technology, Kurnool, Andhra Pradesh, India.
+            </p>
+<p class="text-neutral-700">
+              I build intelligent systems, AI-powered applications and real-world products that solve meaningful problems.
+            </p>
+</div>
+<!-- Action Buttons Row -->
+<div class="flex flex-wrap items-center gap-4 mb-10">
+<!-- Dark pill: View My Work -->
+<a class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0D1117] text-white text-xs md:text-sm font-semibold hover:bg-black transition-all shadow-sm" href="#what-i-do">
+<span class="font-mono text-brand-blue font-bold">&lt;/&gt;</span>
+<span>View My Work</span>
+<span>→</span>
+</a>
+<!-- Outline pill: Download Resume -->
+<a class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-neutral-300 text-neutral-900 text-xs md:text-sm font-medium hover:border-black transition-all" href="#resume">
+<svg class="w-4 h-4 text-neutral-700" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Download Resume</span>
+</a>
+</div>
+<!-- Social Icon Nodes -->
+<div class="flex items-center gap-5 text-neutral-800 pt-2">
+<!-- GitHub -->
+<a aria-label="GitHub Profile" class="hover:text-brand-blue transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+</a>
+<!-- LinkedIn -->
+<a aria-label="LinkedIn Profile" class="hover:text-brand-blue transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+</svg>
+</a>
+<!-- X / Twitter -->
+<a aria-label="X Profile" class="hover:text-brand-blue transition-colors" href="https://x.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+</svg>
+</a>
+<!-- Email -->
+<a aria-label="Send direct email" class="hover:text-brand-blue transition-colors" href="mailto:contact@anilkumar.ai">
+<svg class="w-5 h-5 fill-none stroke-current" stroke-width="2" viewbox="0 0 24 24">
+<path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+</div>
+<!-- Right Hero Visual Column (approx 6 cols) -->
+<div class="lg:col-span-6 relative flex justify-center lg:justify-end items-end h-[520px] sm:h-[620px] lg:h-[720px]">
+<!-- Subtle background signature monogram -->
+<div class="absolute left-0 bottom-24 hidden xl:block select-none pointer-events-none opacity-20">
+<span class="signature-script text-8xl text-neutral-800 -rotate-12 inline-block">Chk</span>
+</div>
+<!-- Anil Kumar High-Fidelity Photographic Portrait -->
+<div class="relative w-full h-full max-w-[500px] lg:max-w-[560px] flex items-end">
+<!-- Portrait Image with bottom gradient mask fade into canvas -->
+<div class="relative w-full h-full flex items-end overflow-hidden">
+<img alt="Portrait of Chakali Anil Kumar" class="w-full h-full object-cover object-top filter grayscale contrast-110 drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDki7DM-5T4vRbkbbdtmqjpHS_BZaldwK3U77KICrpw_YSAgFXljv0AsHVMKSbVc25tzZnm3iXjv5K1lavRdqmTvLibLxKUxnIruMusdQaRqt1PchPsZKSuPvMKPc5M2FRg55TBh0jIwOnQQQYR1AO6nCpqpZKvHRdYXhRyRs5FsGfPYyRdqLRcY7fH-yYAoQ47yjwq195Rxgo6cdOwbQUxOvqA4TBYAFDfhOfJWNezwuQIk-yY2fWAF2MbHsa9DLwLcA"/>
+<!-- Seamless linear fade to page background -->
+<div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#FAFAFB] via-[#FAFAFB]/60 to-transparent"></div>
+</div>
+<!-- Floating Status Badge Card (Bottom Right) -->
+<div class="absolute bottom-6 right-2 sm:right-6 bg-[#0E1217]/95 backdrop-blur-md text-white border border-neutral-800 rounded-xl px-4 py-3 shadow-2xl space-y-1.5 z-20 min-w-[210px]">
+<!-- Availability Indicator -->
+<div class="flex items-center gap-2 text-xs font-medium tracking-wide">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+<span class="text-neutral-200">Available for Opportunities</span>
+</div>
+<!-- Geographic Position -->
+<div class="flex items-center gap-2 text-[11px] text-neutral-400">
+<svg class="w-3.5 h-3.5 text-neutral-400 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Kurnool, Andhra Pradesh, India</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Hero Anchor: Scroll Indicator & Right Text Track -->
+<div class="pt-8 flex items-center justify-between border-t border-neutral-200/60 mt-4">
+<!-- Left: Mouse Scroll Down Element -->
+<a class="inline-flex items-center gap-3 text-[11px] font-mono tracking-widest text-neutral-600 hover:text-black transition-colors uppercase group" href="#what-i-do">
+<div class="w-5 h-8 border border-neutral-400 rounded-full flex justify-center pt-1.5 group-hover:border-black transition-colors">
+<span class="w-1 h-2 bg-neutral-600 rounded-full animate-bounce"></span>
+</div>
+<span>SCROLL DOWN</span>
+</a>
+<!-- Right: Minimalist Track Bar -->
+<div class="text-[11px] font-mono tracking-[0.25em] text-neutral-500 uppercase flex items-center gap-2">
+<span>BUILD</span>
+<span class="w-1 h-1 bg-neutral-300 rounded-full"></span>
+<span>SOLVE</span>
+<span class="w-1 h-1 bg-neutral-300 rounded-full"></span>
+<span>LEARN</span>
+<span class="w-1 h-1 bg-neutral-300 rounded-full"></span>
+<span>CREATE</span>
+</div>
+</div>
+</section>
+<!-- END: HeroSection -->
+<!-- BEGIN: Section 1 — WHAT I DO (Software Engineering × AI Engineering) -->
+<section class="py-24 border-t border-neutral-200 bg-white relative" id="what-i-do">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Moniker & Header -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>SECTION 01 • ARCHITECTURAL PROFILE</span>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-16">
+<div>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-neutral-900 uppercase font-display leading-[0.95]">
+          What I Do
+        </h2>
+<p class="text-lg text-neutral-600 mt-3 max-w-2xl font-normal leading-relaxed">
+          The synthesis of foundational software engineering with applied modern artificial intelligence.
+        </p>
+</div>
+<div class="font-mono text-xs text-neutral-500 border border-neutral-200 bg-[#FAFAFB] px-4 py-2 rounded-lg self-start lg:self-end">
+        CORE FORMULA: <span class="text-neutral-900 font-bold">SOFTWARE RIGOR + MODEL INTELLIGENCE</span>
+</div>
+</div>
+<!-- The Architectural Synthesis Triad -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-12">
+<!-- Pillar 1: Software Engineering (Left Column - 4 cols) -->
+<div class="lg:col-span-4 bg-[#FAFAFB] border border-neutral-200 rounded-2xl p-8 flex flex-col justify-between hover:border-black transition-all">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-bold">PILLAR A • DETERMINISM</span>
+<span class="w-2 h-2 rounded-full bg-neutral-900"></span>
+</div>
+<h3 class="text-2xl font-black text-neutral-900 mb-3 uppercase font-display">Software Engineering</h3>
+<p class="text-sm text-neutral-600 leading-relaxed mb-6 font-normal">
+            Constructing reliable computational backbones. Where runtime predictability, fault boundaries, and zero-panic systems take precedence over cosmetic rapid prototyping.
+          </p>
+<ul class="space-y-3 text-xs font-mono text-neutral-700">
+<li class="flex items-start gap-2.5">
+<span class="text-brand-blue font-bold">↳</span>
+<span><strong>Systems Architecture:</strong> Modular monoliths, clean core interfaces, decoupled state engines.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="text-brand-blue font-bold">↳</span>
+<span><strong>Backend Services &amp; APIs:</strong> High-throughput FastAPI, transactional integrity, typed schema validation.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="text-brand-blue font-bold">↳</span>
+<span><strong>Performance &amp; Scale:</strong> Low latency sub-400ms budgets, memory bounds, empirical benchmarking.</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-4 border-t border-neutral-200/80 text-[11px] font-mono text-neutral-400">
+          EXECUTION GUARANTEE: DETERMINISTIC RUNTIMES
+        </div>
+</div>
+<!-- Synthesis Core: The Center Intersection (4 cols) -->
+<div class="lg:col-span-4 bg-[#0A0D12] text-white rounded-2xl p-8 flex flex-col justify-between shadow-xl relative overflow-hidden">
+<!-- Structural ambient lines -->
+<div class="absolute inset-0 bg-grid-subtle opacity-5 pointer-events-none"></div>
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-6">
+<span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-bold">SYNTHESIS CORE</span>
+<span class="px-2 py-0.5 bg-brand-blue/20 text-brand-blue rounded text-[10px] font-mono uppercase">INTERSECTION</span>
+</div>
+<h3 class="text-2xl font-black text-white mb-3 uppercase font-display">
+            Software × AI Engineering
+          </h3>
+<p class="text-sm text-neutral-300 leading-relaxed mb-6 font-light">
+            Building intelligent production systems where probabilistic machine intelligence is strictly bounded by deterministic software engineering rigor.
+          </p>
+<div class="p-5 bg-neutral-900/90 border border-neutral-800 rounded-xl mb-6">
+<div class="text-[11px] font-mono uppercase text-brand-blue font-bold tracking-wider mb-1.5">Architectural Theorem</div>
+<p class="text-base font-bold text-white font-serif italic tracking-tight">
+              “Models hypothesize; Systems execute.”
+            </p>
+<p class="text-xs text-neutral-400 mt-2 font-mono leading-relaxed">
+              LLMs generate probabilistic representations. The software scaffold around them must parse, validate, sandbox, and render with 100% determinism.
+            </p>
+</div>
+</div>
+<div class="relative z-10 pt-4 border-t border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
+<span>COHESIVE DEPLOYMENT</span>
+<span class="text-emerald-400 flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ACTIVE RUNTIME
+          </span>
+</div>
+</div>
+<!-- Pillar 2: AI Engineering (Right Column - 4 cols) -->
+<div class="lg:col-span-4 bg-[#FAFAFB] border border-neutral-200 rounded-2xl p-8 flex flex-col justify-between hover:border-black transition-all">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-mono text-xs uppercase tracking-widest text-brand-blue font-bold">PILLAR B • COGNITION</span>
+<span class="w-2 h-2 rounded-full bg-brand-blue"></span>
+</div>
+<h3 class="text-2xl font-black text-neutral-900 mb-3 uppercase font-display">AI Engineering</h3>
+<p class="text-sm text-neutral-600 leading-relaxed mb-6 font-normal">
+            Harnessing foundation models as contextual computation primitives. Transmuting natural speech and unstructured telemetry into structured business logic.
+          </p>
+<ul class="space-y-3 text-xs font-mono text-neutral-700">
+<li class="flex items-start gap-2.5">
+<span class="text-brand-blue font-bold">↳</span>
+<span><strong>LLM Reasoning &amp; Tool Calling:</strong> Multi-step autonomous agent loops, function dispatch, AST generation.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="text-brand-blue font-bold">↳</span>
+<span><strong>RAG &amp; Vector Integration:</strong> Qdrant vector spaces, semantic retrieval pipelines, chunking heuristics.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="text-brand-blue font-bold">↳</span>
+<span><strong>Deterministic Guardrails:</strong> Pydantic v2 schemas, FSM recovery gates, context isolation layers.</span>
+</li>
+</ul>
+</div>
+<div class="mt-8 pt-4 border-t border-neutral-200/80 text-[11px] font-mono text-neutral-400">
+          INTELLIGENCE LAYER: PROBABILISTIC REASONING
+        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Section 1 — WHAT I DO -->
+<!-- BEGIN: Section 2 — WHAT I'M CAPABLE OF (Engineering Horizon & Problem-Solving Range) -->
+<section class="py-24 border-t border-neutral-200 bg-[#FAFAFB] relative" id="capabilities">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Moniker & Header -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>SECTION 02 • EXECUTION RANGE</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+<div>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-neutral-900 uppercase font-display leading-[0.95]">
+          What I'm Capable Of
+        </h2>
+<p class="text-lg text-neutral-600 mt-3 max-w-2xl font-normal leading-relaxed">
+          The engineering horizon: from the ambiguity of zero to resilient, self-healing production systems.
+        </p>
+</div>
+<div class="text-xs font-mono text-neutral-500 uppercase tracking-wider">
+        6 CORE CAPABILITY DOMAINS
+      </div>
+</div>
+<!-- 6-Matrix Capability Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+<!-- Capability 01 -->
+<div class="p-8 bg-white border border-neutral-200 rounded-2xl hover:border-black transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs font-bold text-brand-blue tracking-widest">CAPABILITY 01</span>
+<span class="font-mono text-[10px] text-neutral-400">END-TO-END</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-2 font-display">Concept to Production</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+            Deconstructing a blank canvas or vague business challenge into a validated prototype, hardening the architecture, and shipping an operational product that performs reliably under real-world conditions.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
+<span>Lifecycle Mastery</span>
+<span class="font-bold text-black group-hover:text-brand-blue transition-colors">0 → 1 → Scale</span>
+</div>
+</div>
+<!-- Capability 02 -->
+<div class="p-8 bg-white border border-neutral-200 rounded-2xl hover:border-black transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs font-bold text-brand-blue tracking-widest">CAPABILITY 02</span>
+<span class="font-mono text-[10px] text-neutral-400">COGNITIVE SCAFFOLD</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-2 font-display">Deterministic AI &amp; LLM Systems</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+            Architecting robust vector retrieval pipelines (RAG), strict schema-enforcing Pydantic gates, and autonomous tool-calling loops that prevent UI hallucinations and runtime state drift.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
+<span>Zero Hallucinations</span>
+<span class="font-bold text-black group-hover:text-brand-blue transition-colors">Typed AST Bound</span>
+</div>
+</div>
+<!-- Capability 03 -->
+<div class="p-8 bg-white border border-neutral-200 rounded-2xl hover:border-black transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs font-bold text-brand-blue tracking-widest">CAPABILITY 03</span>
+<span class="font-mono text-[10px] text-neutral-400">DISTRIBUTED BACKEND</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-2 font-display">Backend &amp; API Engineering</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+            Designing resilient micro-services, transactional data flows with ACID compliance, streaming protocol buffers, and clean enterprise RESTful abstractions with SAP Clean Core standards.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
+<span>Enterprise Grade</span>
+<span class="font-bold text-black group-hover:text-brand-blue transition-colors">&lt; 400ms Budgets</span>
+</div>
+</div>
+<!-- Capability 04 -->
+<div class="p-8 bg-white border border-neutral-200 rounded-2xl hover:border-black transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs font-bold text-brand-blue tracking-widest">CAPABILITY 04</span>
+<span class="font-mono text-[10px] text-neutral-400">THEORETICAL DEPTH</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-2 font-display">Algorithmic Problem Solving</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+            Proficiency across 55+ fundamental algorithmic patterns. Deconstructing complex NP-hard scheduling or vector-distance problems into mathematically optimal Big-O bounds.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
+<span>Algorithmic Rigor</span>
+<span class="font-bold text-black group-hover:text-brand-blue transition-colors">55+ DSA Patterns</span>
+</div>
+</div>
+<!-- Capability 05 -->
+<div class="p-8 bg-white border border-neutral-200 rounded-2xl hover:border-black transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs font-bold text-brand-blue tracking-widest">CAPABILITY 05</span>
+<span class="font-mono text-[10px] text-neutral-400">DEEP DIVE</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-2 font-display">Autonomous Technical Research</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+            Investigating unfamiliar runtimes, compiler ASTs, Silero VAD audio stream chunking, and cutting-edge papers without supervision, translating experimental research into operational code.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
+<span>Self-Directed</span>
+<span class="font-bold text-black group-hover:text-brand-blue transition-colors">Paper → Code</span>
+</div>
+</div>
+<!-- Capability 06 -->
+<div class="p-8 bg-white border border-neutral-200 rounded-2xl hover:border-black transition-all flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs font-bold text-brand-blue tracking-widest">CAPABILITY 06</span>
+<span class="font-mono text-[10px] text-neutral-400">BIAS FOR ACTION</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-2 font-display">Shipping Over Studying</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+            A relentless bias toward compiling and executing working software. Bypassing passive tutorial consumption to build verifiable systems with real telemetry, logs, and user impact.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-500">
+<span>Execution Philosophy</span>
+<span class="font-bold text-black group-hover:text-brand-blue transition-colors">Operational Output</span>
+</div>
+</div>
+</div>
+<!-- CALL-TO-ACTION & CURVED 'POW' TRAJECTORY MOMENT -->
+<div class="p-8 sm:p-12 lg:p-14 bg-[#0A0D12] text-white rounded-3xl border border-neutral-800 shadow-2xl relative overflow-hidden" id="pow-trigger-zone">
+<!-- Architectural background vector grids -->
+<div class="absolute inset-0 bg-grid-subtle opacity-10 pointer-events-none"></div>
+<div class="relative z-10 max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/20 text-brand-blue text-xs font-mono uppercase tracking-wider mb-6">
+<span class="w-2 h-2 rounded-full bg-brand-blue animate-pulse"></span>
+<span>EMPIRICAL VERIFICATION</span>
+</div>
+<h3 class="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase font-display leading-[1.05] mb-6">
+          Don't just take my word for it.<br/>
+<span class="text-neutral-400">Look at what I've actually built.</span>
+</h3>
+<p class="text-sm sm:text-base text-neutral-300 font-normal leading-relaxed mb-8 max-w-xl">
+          Everything described above is backed by architectural decision records, verified codebases, and live production pipelines. Follow the trajectory straight into my Proof of Work.
+        </p>
+<!-- Magnetic Button with Action Call -->
+<div class="flex flex-wrap items-center gap-4">
+<button class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#0066FF] hover:bg-[#0052CC] text-white text-sm font-bold tracking-wide uppercase font-mono transition-all transform hover:scale-[1.02] shadow-lg shadow-blue-500/25 group cursor-pointer" id="look-what-ive-done-btn" type="button">
+<span>Look What I've Done</span>
+<span class="text-base transform group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">↗</span>
+</button>
+<a class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-transparent border border-neutral-700 text-neutral-300 hover:text-white hover:border-white text-xs font-mono tracking-wider uppercase transition-colors" href="#opticglide">
+<span>Skip To OpticGlide (POW)</span>
+<span>↓</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Section 2 — WHAT I'M CAPABLE OF -->
+<!-- BEGIN: PhilosophySection -->
+<section class="py-24 border-t border-neutral-200 bg-white" id="philosophy">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Moniker -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>SECTION 03 • ENGINEERING PHILOSOPHY</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
+<div class="lg:col-span-8">
+<h2 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-neutral-900 uppercase leading-none font-display">
+              I build AI systems,<br/>
+<span class="text-neutral-400">not transient prompt demos.</span>
+</h2>
+</div>
+<div class="lg:col-span-4 border-l-2 border-brand-blue pl-6 py-1">
+<p class="text-xs font-mono uppercase tracking-wider text-neutral-500 mb-1">Architectural Axiom</p>
+<p class="text-base text-neutral-800 font-medium">
+              “The Model is the Brain; the Application is the Body.” Machine learning models are probabilistic; execution pipelines must be strictly deterministic.
+            </p>
+</div>
+</div>
+<!-- 3 Core Principles Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+<!-- Card 1 -->
+<div class="p-8 border border-neutral-200 rounded-xl bg-[#FAFAFB] hover:border-black transition-all">
+<div class="font-mono text-xs text-brand-blue font-bold tracking-widest uppercase mb-3">AXIOM 01</div>
+<h3 class="text-xl font-bold text-black mb-3">Structured Validation: Schema as Contract</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+              Untyped text outputs from LLMs are non-deployable liabilities. Every inference is passed through strict Pydantic parsing gates and Abstract Syntax Tree validators before touching user interfaces.
+            </p>
+</div>
+<!-- Card 2 -->
+<div class="p-8 border border-neutral-200 rounded-xl bg-[#FAFAFB] hover:border-black transition-all">
+<div class="font-mono text-xs text-brand-blue font-bold tracking-widest uppercase mb-3">AXIOM 02</div>
+<h3 class="text-xl font-bold text-black mb-3">Local-First &amp; Latency Isolation</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+              Micro-interactions and presentation states must never block on multi-second cloud roundtrips. We enforce sub-400ms end-to-end budgets using local WASM inference and streaming protocol buffers.
+            </p>
+</div>
+<!-- Card 3 -->
+<div class="p-8 border border-neutral-200 rounded-xl bg-[#FAFAFB] hover:border-black transition-all">
+<div class="font-mono text-xs text-brand-blue font-bold tracking-widest uppercase mb-3">AXIOM 03</div>
+<h3 class="text-xl font-bold text-black mb-3">Empirical Telemetry Over Hype</h3>
+<p class="text-sm text-neutral-600 leading-relaxed">
+              No adjectives without quantitative backing. Every pipeline claims concrete telemetry: p99 latency distributions, AST tree depth guarantees, and deterministic memory consumption profiles.
+            </p>
+</div>
+</div>
+<!-- Rigor Comparison Table -->
+<div class="border border-neutral-200 rounded-2xl overflow-hidden shadow-sm">
+<div class="bg-neutral-900 text-white px-6 py-4 flex items-center justify-between">
+<span class="text-xs font-mono uppercase tracking-widest">Engineering Metric Comparison</span>
+<span class="text-xs font-mono text-neutral-400">Strict Production Standards</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs md:text-sm">
+<thead class="bg-neutral-100 text-neutral-700 font-mono text-[11px] uppercase tracking-wider border-b border-neutral-200">
+<tr>
+<th class="py-3 px-6">Evaluation Parameter</th>
+<th class="py-3 px-6 text-neutral-500">Fragile AI Wrapper / Generic Demo</th>
+<th class="py-3 px-6 text-brand-blue bg-blue-50/50 font-bold">Anil's Rigor Standard</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-200 font-normal text-neutral-700">
+<tr>
+<td class="py-4 px-6 font-semibold text-neutral-900">Output Guarantees</td>
+<td class="py-4 px-6 text-neutral-500">Raw Markdown strings with regex cleanups</td>
+<td class="py-4 px-6 bg-blue-50/20 font-mono text-brand-blue font-medium">100% Pydantic JSON Schema enforcement with fallback FSM</td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-semibold text-neutral-900">Latency Budgets</td>
+<td class="py-4 px-6 text-neutral-500">Unbounded 3s–8s roundtrip cloud delays</td>
+<td class="py-4 px-6 bg-blue-50/20 font-mono text-brand-blue font-medium">&lt; 400ms Edge VAD + Speculative frame pre-fetching</td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-semibold text-neutral-900">Failure Modes</td>
+<td class="py-4 px-6 text-neutral-500">App crashes or renders garbled UI state</td>
+<td class="py-4 px-6 bg-blue-50/20 font-mono text-brand-blue font-medium">Graceful degrade to cached local graph with zero DOM panic</td>
+</tr>
+<tr>
+<td class="py-4 px-6 font-semibold text-neutral-900">Architecture Boundaries</td>
+<td class="py-4 px-6 text-neutral-500">Single monolith prompt script</td>
+<td class="py-4 px-6 bg-blue-50/20 font-mono text-brand-blue font-medium">Decoupled 4-Tier Pipeline: Audio → RAG → Schema FSM → Slate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<!-- END: PhilosophySection -->
+<!-- BEGIN: FlagshipProduct (OpticGlide - POW Anchor) -->
+<section class="py-24 border-t border-neutral-200 bg-[#FAFAFB]" id="opticglide">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Moniker -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>FLAGSHIP ARCHITECTURE • PROOF OF WORK (POW)</span>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl sm:text-5xl font-black tracking-tight text-neutral-900 uppercase font-display">
+              OpticGlide
+            </h2>
+<p class="text-lg text-neutral-600 mt-2 max-w-2xl">
+              Real-Time Speech-to-Visual Presentation Layer. Converts live verbal explanations into structured, interactive vector slide canvases in real-time.
+            </p>
+</div>
+<!-- Tech stack tags -->
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-white border border-neutral-300 rounded text-xs font-mono">React 19 AST</span>
+<span class="px-3 py-1 bg-white border border-neutral-300 rounded text-xs font-mono">FastAPI</span>
+<span class="px-3 py-1 bg-white border border-neutral-300 rounded text-xs font-mono">Silero VAD</span>
+<span class="px-3 py-1 bg-white border border-neutral-300 rounded text-xs font-mono">Pydantic v2</span>
+</div>
+</div>
+<!-- Telemetry Metric Bar -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14">
+<div class="bg-white p-5 border border-neutral-200 rounded-xl">
+<div class="text-xs font-mono uppercase text-neutral-500">P99 Latency Budget</div>
+<div class="text-3xl font-black text-brand-blue tracking-tight mt-1 font-display">384 ms</div>
+<div class="text-[11px] text-neutral-400 mt-1">Speech window to canvas draw</div>
+</div>
+<div class="bg-white p-5 border border-neutral-200 rounded-xl">
+<div class="text-xs font-mono uppercase text-neutral-500">Schema Purity</div>
+<div class="text-3xl font-black text-neutral-900 tracking-tight mt-1 font-display">99.8%</div>
+<div class="text-[11px] text-neutral-400 mt-1">Zero invalid AST frames parsed</div>
+</div>
+<div class="bg-white p-5 border border-neutral-200 rounded-xl">
+<div class="text-xs font-mono uppercase text-neutral-500">Inference Isolation</div>
+<div class="text-3xl font-black text-neutral-900 tracking-tight mt-1 font-display">100%</div>
+<div class="text-[11px] text-neutral-400 mt-1">Deterministic state machine bounds</div>
+</div>
+<div class="bg-white p-5 border border-neutral-200 rounded-xl">
+<div class="text-xs font-mono uppercase text-neutral-500">State Drift Guarantee</div>
+<div class="text-3xl font-black text-brand-blue tracking-tight mt-1 font-display">0.00 δ</div>
+<div class="text-[11px] text-neutral-400 mt-1">Strict functional slide immutability</div>
+</div>
+</div>
+<!-- 4-Tier Decoupled Pipeline Visual Flow -->
+<div class="mb-14">
+<h3 class="text-sm font-mono uppercase tracking-widest text-neutral-500 mb-6">4-Tier Decoupled Execution Pipeline</h3>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="bg-white p-6 rounded-xl border border-neutral-200 relative">
+<div class="text-xs font-mono font-bold text-brand-blue mb-2">TIER 01</div>
+<h4 class="font-bold text-base text-neutral-900 mb-2">Edge Stream &amp; VAD</h4>
+<p class="text-xs text-neutral-600 leading-relaxed">
+                Raw microphone PCM input is chunked into 30ms frames. Silero Voice Activity Detector filters ambient classroom noise before vectorization.
+              </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-neutral-200 relative">
+<div class="text-xs font-mono font-bold text-brand-blue mb-2">TIER 02</div>
+<h4 class="font-bold text-base text-neutral-900 mb-2">Context RAG Assembler</h4>
+<p class="text-xs text-neutral-600 leading-relaxed">
+                Matches lecturer's phonemes against pre-loaded syllabus knowledge base in Qdrant, retrieving precise semantic tokens without full web latency.
+              </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-neutral-200 relative">
+<div class="text-xs font-mono font-bold text-brand-blue mb-2">TIER 03</div>
+<h4 class="font-bold text-base text-neutral-900 mb-2">Pydantic Guardrail FSM</h4>
+<p class="text-xs text-neutral-600 leading-relaxed">
+                Inference streams must fulfill strict JSON layouts: <code class="font-mono text-[10px] bg-neutral-100 px-1">SlideNode(type, props, visualKey)</code>. Ill-formed tokens trigger immediate regex-level repair.
+              </p>
+</div>
+<div class="bg-white p-6 rounded-xl border border-neutral-200 relative">
+<div class="text-xs font-mono font-bold text-brand-blue mb-2">TIER 04</div>
+<h4 class="font-bold text-base text-neutral-900 mb-2">React 19 AST Slate</h4>
+<p class="text-xs text-neutral-600 leading-relaxed">
+                Immutable Virtual DOM tree reconciliation. 120 FPS frame transitions, auto-generating diagrams, key axioms, and code syntax blocks dynamically.
+              </p>
+</div>
+</div>
+</div>
+<!-- Architecture Decision Record (ADR) Quote Box -->
+<div class="p-6 md:p-8 bg-neutral-900 text-neutral-200 rounded-2xl border border-neutral-800">
+<div class="flex items-center gap-3 mb-3">
+<span class="px-2 py-0.5 bg-brand-blue text-white font-mono text-[10px] tracking-wider rounded">ADR-004</span>
+<span class="text-xs font-mono text-neutral-400">DECISION: STRICT REJECTION OF DIRECT LLM DOM MUTATION</span>
+</div>
+<p class="text-sm md:text-base font-mono text-neutral-300 leading-relaxed">
+            “Allowing generic LLMs to emit freeform HTML or manipulate the Document Object Model creates unpredictable hydration errors and memory leaks. OpticGlide restricts the model to pure typed AST payloads. Rendering remains 100% deterministic, guaranteeing flawless runtime stability during live 60-minute technical keynotes.”
+          </p>
+</div>
+</div>
+</section>
+<!-- END: FlagshipProduct -->
+<!-- BEGIN: ProjectsCatalog -->
+<section class="py-24 border-t border-neutral-200 bg-white" id="projects">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Header -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>FEATURED SYSTEMS • PRODUCTION RUNTIMES</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+<div>
+<h2 class="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 uppercase font-display">
+              Engineered Systems
+            </h2>
+<p class="text-neutral-600 mt-2 text-sm md:text-base">
+              Production backends, offline-first forensic agents, and high-throughput semantic event pipes.
+            </p>
+</div>
+<span class="text-xs font-mono text-neutral-400">4 CORE REPOSITORIES</span>
+</div>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- System 1: Journi -->
+<article class="p-8 border border-neutral-200 rounded-2xl bg-[#FAFAFB] hover:border-black transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs text-brand-blue font-bold tracking-widest">SYS-01 • CONSTRAINT ENGINE</span>
+<span class="text-[11px] font-mono text-neutral-500">PRODUCTION READY</span>
+</div>
+<h3 class="text-2xl font-bold text-neutral-900 mb-3 font-display">JOURNI</h3>
+<p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                Autonomous Travel Computation Engine. Solves the multidimensional NP-hard itinerary scheduling dilemma by uniting Qdrant vector proximity with a custom constraint SAT solver, eliminating temporal overlapping and transit bottlenecks.
+              </p>
+<!-- Metrics list -->
+<div class="space-y-2 border-t border-b border-neutral-200/80 py-4 mb-6 font-mono text-xs text-neutral-700">
+<div class="flex justify-between">
+<span class="text-neutral-500">Constraint Satisfaction:</span>
+<span class="font-bold">Zero time-window collision</span>
+</div>
+<div class="flex justify-between">
+<span class="text-neutral-500">Solver Latency:</span>
+<span class="font-bold">&lt; 140ms across 48 coordinates</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">FastAPI</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">Qdrant Vector DB</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">Python 3.12</span>
+</div>
+<a class="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-blue transition-colors" href="#contact">
+<span>Inspect Architecture Spec</span>
+<span>→</span>
+</a>
+</div>
+</article>
+<!-- System 2: Vigilix -->
+<article class="p-8 border border-neutral-200 rounded-2xl bg-[#FAFAFB] hover:border-black transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs text-brand-blue font-bold tracking-widest">SYS-02 • CRYPTOGRAPHIC STORAGE</span>
+<span class="text-[11px] font-mono text-neutral-500">ZERO-TRUST</span>
+</div>
+<h3 class="text-2xl font-bold text-neutral-900 mb-3 font-display">VIGILIX</h3>
+<p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                Zero-Trust Offline-First Forensic Log Preservation Agent. Built for low-connectivity field environments. Leverages ChaCha20-Poly1305 authenticated encryption and an atomic SQLite queue to guarantee tamper-proof audit trails.
+              </p>
+<div class="space-y-2 border-t border-b border-neutral-200/80 py-4 mb-6 font-mono text-xs text-neutral-700">
+<div class="flex justify-between">
+<span class="text-neutral-500">Cipher Protocol:</span>
+<span class="font-bold">ChaCha20-Poly1305 AEAD</span>
+</div>
+<div class="flex justify-between">
+<span class="text-neutral-500">Offline Resilience:</span>
+<span class="font-bold">Zero-loss sync after 30-day disconnect</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">Rust Core</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">SQLiteDelight</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">mTLS Tunnel</span>
+</div>
+<a class="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-blue transition-colors" href="#contact">
+<span>Inspect Security Whitepaper</span>
+<span>→</span>
+</a>
+</div>
+</article>
+<!-- System 3: Incident-IQ -->
+<article class="p-8 border border-neutral-200 rounded-2xl bg-[#FAFAFB] hover:border-black transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs text-brand-blue font-bold tracking-widest">SYS-03 • DISTRIBUTED SRE PIPELINE</span>
+<span class="text-[11px] font-mono text-neutral-500">120K EVENTS/SEC</span>
+</div>
+<h3 class="text-2xl font-bold text-neutral-900 mb-3 font-display">INCIDENT-IQ</h3>
+<p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                SRE Semantic Root-Cause Clustering Engine. Consumes distributed log streams across Apache Kafka, extracts semantic vectors, and applies HDBSCAN clustering to diagnose cascading service failures in real time.
+              </p>
+<div class="space-y-2 border-t border-b border-neutral-200/80 py-4 mb-6 font-mono text-xs text-neutral-700">
+<div class="flex justify-between">
+<span class="text-neutral-500">Ingestion Throughput:</span>
+<span class="font-bold">120,000 logs/sec sustained</span>
+</div>
+<div class="flex justify-between">
+<span class="text-neutral-500">Cluster Convergence:</span>
+<span class="font-bold">p95 &lt; 850ms per batch</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">Apache Kafka</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">HDBSCAN</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">Docker Swarm</span>
+</div>
+<a class="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-blue transition-colors" href="#contact">
+<span>Inspect Pipeline Benchmarks</span>
+<span>→</span>
+</a>
+</div>
+</article>
+<!-- System 4: TranspileX -->
+<article class="p-8 border border-neutral-200 rounded-2xl bg-[#FAFAFB] hover:border-black transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-mono text-xs text-brand-blue font-bold tracking-widest">SYS-04 • COMPILER ENGINEERING</span>
+<span class="text-[11px] font-mono text-neutral-500">SYNTACTIC PARSER</span>
+</div>
+<h3 class="text-2xl font-bold text-neutral-900 mb-3 font-display">TRANSPILEX</h3>
+<p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                AST-Driven Compiler Migration Engine. Converts legacy imperative codebases into modern idiomatic constructs utilizing Tree-sitter concrete syntax parsing, preserving semantic validity without runtime regressions.
+              </p>
+<div class="space-y-2 border-t border-b border-neutral-200/80 py-4 mb-6 font-mono text-xs text-neutral-700">
+<div class="flex justify-between">
+<span class="text-neutral-500">Parsing Throughput:</span>
+<span class="font-bold">4.2k LOC / second</span>
+</div>
+<div class="flex justify-between">
+<span class="text-neutral-500">AST Roundtrip Fidelity:</span>
+<span class="font-bold">100% semantic identity</span>
+</div>
+</div>
+</div>
+<div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">Tree-sitter</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">TypeScript</span>
+<span class="px-2.5 py-1 bg-white border border-neutral-200 rounded text-[11px] font-mono">Babel Plugins</span>
+</div>
+<a class="inline-flex items-center gap-2 text-xs font-bold text-black hover:text-brand-blue transition-colors" href="#contact">
+<span>Inspect Parser Grammars</span>
+<span>→</span>
+</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: ProjectsCatalog -->
+<!-- BEGIN: CredentialsAndRigor -->
+<section class="py-24 border-t border-neutral-200 bg-[#FAFAFB]" id="credentials">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Moniker -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>SECTION 05 • CERTIFICATION &amp; TECHNICAL RIGOR</span>
+</div>
+<h2 class="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 uppercase mb-12 font-display">
+          Verified Credentials
+        </h2>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- DSA Pattern Mastery (55+ Patterns) -->
+<div class="lg:col-span-6 bg-white p-8 rounded-2xl border border-neutral-200">
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-mono uppercase tracking-wider text-brand-blue font-bold">ALGORITHMIC RIGOR</span>
+<span class="text-xs font-mono px-2 py-0.5 bg-neutral-100 rounded text-neutral-800">55+ PATTERNS MASTERED</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-3 font-display">Data Structures &amp; Algorithmic Foundations</h3>
+<p class="text-sm text-neutral-600 mb-6">
+              Rigorous empirical implementations with mathematically guaranteed Big-O time and auxiliary space boundaries.
+            </p>
+<div class="grid grid-cols-2 gap-3 text-xs font-mono">
+<div class="p-3 bg-[#FAFAFB] border border-neutral-200 rounded">
+<span class="block text-neutral-900 font-bold">Two Pointers &amp; Sliding Window</span>
+<span class="text-neutral-500">O(N) Time • O(1) Space</span>
+</div>
+<div class="p-3 bg-[#FAFAFB] border border-neutral-200 rounded">
+<span class="block text-neutral-900 font-bold">Monotonic Stacks &amp; Queues</span>
+<span class="text-neutral-500">O(N) Amortized Bound</span>
+</div>
+<div class="p-3 bg-[#FAFAFB] border border-neutral-200 rounded">
+<span class="block text-neutral-900 font-bold">DAG Topological Sorting</span>
+<span class="text-neutral-500">O(V + E) Dependency Res</span>
+</div>
+<div class="p-3 bg-[#FAFAFB] border border-neutral-200 rounded">
+<span class="block text-neutral-900 font-bold">Dynamic Programming (Bitmask)</span>
+<span class="text-neutral-500">State Compression • Memo</span>
+</div>
+</div>
+</div>
+<!-- Official SAP Certification -->
+<div class="lg:col-span-6 bg-white p-8 rounded-2xl border border-neutral-200 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-xs font-mono uppercase tracking-wider text-brand-blue font-bold">OFFICIAL ENTERPRISE CERTIFICATE</span>
+<span class="text-xs font-mono px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded">VERIFIED</span>
+</div>
+<h3 class="text-xl font-bold text-neutral-900 mb-2 font-display">SAP Certified Development Associate — ABAP Cloud</h3>
+<p class="text-xs font-mono text-neutral-500 mb-4">Clean Core Architecture • RAP Model • SAP S/4HANA Cloud Extensibility</p>
+<p class="text-sm text-neutral-600 leading-relaxed mb-6">
+                Mastery of cloud-native enterprise business objects, RESTful Application Programming (RAP), Core Data Services (CDS) entity modeling, and strict decoupled clean core enterprise extensibility.
+              </p>
+</div>
+<div class="pt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-mono text-neutral-600">
+<span>Authority: SAP SE Global</span>
+<span class="text-black font-semibold">Cred ID: Available on request</span>
+</div>
+</div>
+<!-- Enterprise Job Simulations -->
+<div class="lg:col-span-12 bg-white p-8 rounded-2xl border border-neutral-200">
+<h3 class="text-xs font-mono uppercase tracking-widest text-neutral-500 mb-6">Enterprise Systems Simulation Modules Completed</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="border-l-2 border-brand-blue pl-4 py-1">
+<div class="font-bold text-neutral-900 text-sm">Electronic Arts (EA)</div>
+<div class="text-xs font-mono text-brand-blue mt-0.5">Game Systems &amp; Memory Allocation</div>
+<p class="text-xs text-neutral-600 mt-2">
+                  Engineered RAII-compliant C++ object management systems ensuring 0 memory leaks across heavy render iterations.
+                </p>
+</div>
+<div class="border-l-2 border-brand-blue pl-4 py-1">
+<div class="font-bold text-neutral-900 text-sm">Wells Fargo</div>
+<div class="text-xs font-mono text-brand-blue mt-0.5">Financial Ledger Testing &amp; ACID Bounds</div>
+<p class="text-xs text-neutral-600 mt-2">
+                  Implemented rigorous transaction unit validation ensuring atomic isolation under multi-threaded concurrency stress.
+                </p>
+</div>
+<div class="border-l-2 border-brand-blue pl-4 py-1">
+<div class="font-bold text-neutral-900 text-sm">JPMorgan Chase &amp; Co.</div>
+<div class="text-xs font-mono text-brand-blue mt-0.5">Perspective Grid Live Stream Ingestion</div>
+<p class="text-xs text-neutral-600 mt-2">
+                  Built real-time market data feed listeners aggregating stock tick arrays into web-worker data tables.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: CredentialsAndRigor -->
+<!-- BEGIN: ExperienceAndTimeline -->
+<section class="py-24 border-t border-neutral-200 bg-white" id="experience">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Moniker -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>CHRONOLOGY • ARCHITECTURAL MILESTONES</span>
+</div>
+<h2 class="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 uppercase mb-16 font-display">
+          Architectural Timeline
+        </h2>
+<!-- Vertical Timeline with Strict High-Contrast Markers -->
+<div class="relative border-l border-neutral-200 ml-4 md:ml-32 space-y-12">
+<!-- Timeline Item 1 -->
+<div class="relative pl-8 md:pl-12 group">
+<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-brand-blue ring-4 ring-white"></span>
+<div class="md:absolute md:-left-36 top-1 text-xs font-mono text-neutral-500 font-bold uppercase">
+              2024 – PRESENT
+            </div>
+<div class="text-xs font-mono text-brand-blue font-semibold uppercase tracking-wider mb-1">AUTONOMOUS AGENT RUNTIMES</div>
+<h3 class="text-xl font-bold text-neutral-900 font-display">AI Systems Engineer • OpticGlide Core Project</h3>
+<p class="text-sm text-neutral-600 mt-2 max-w-3xl leading-relaxed">
+              Leading the research and architectural design of decoupled speech-to-visual pipelines. Implemented sub-400ms Silero VAD audio stream chunking, strict Pydantic JSON schema boundaries, and React 19 Virtual DOM AST visual updates.
+            </p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative pl-8 md:pl-12 group">
+<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-neutral-900 ring-4 ring-white"></span>
+<div class="md:absolute md:-left-36 top-1 text-xs font-mono text-neutral-500 font-bold uppercase">
+              2023 – 2024
+            </div>
+<div class="text-xs font-mono text-brand-blue font-semibold uppercase tracking-wider mb-1">ENTERPRISE CLOUD ARCHITECTURE</div>
+<h3 class="text-xl font-bold text-neutral-900 font-display">ABAP Cloud &amp; RESTful Application Programming Certification</h3>
+<p class="text-sm text-neutral-600 mt-2 max-w-3xl leading-relaxed">
+              Earned official credential as SAP Certified Development Associate. Developed hands-on Clean Core micro-services using RAP and CDS queries, demonstrating adherence to decoupled enterprise system boundaries.
+            </p>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pl-8 md:pl-12 group">
+<span class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-neutral-400 ring-4 ring-white"></span>
+<div class="md:absolute md:-left-36 top-1 text-xs font-mono text-neutral-500 font-bold uppercase">
+              2022 – 2026
+            </div>
+<div class="text-xs font-mono text-brand-blue font-semibold uppercase tracking-wider mb-1">UNDERGRADUATE DEGREE</div>
+<h3 class="text-xl font-bold text-neutral-900 font-display">B.Tech Computer Science &amp; Engineering (AI)</h3>
+<p class="text-sm text-neutral-600 mt-2 max-w-3xl leading-relaxed">
+              G. Pullaiah College of Engineering and Technology, Kurnool. Maintained consistent academic excellence (8.3+ SGPA). Actively led technical workshops on Data Structures, Algorithms, and production neural network deployment.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ExperienceAndTimeline -->
+<!-- BEGIN: ContactAndDispatch -->
+<section class="py-24 border-t border-neutral-200 bg-[#FAFAFB]" id="contact">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12">
+<!-- Section Moniker -->
+<div class="flex items-center gap-3 text-xs font-mono tracking-widest uppercase text-brand-blue mb-4">
+<span class="w-6 h-[1px] bg-brand-blue"></span>
+<span>INITIATE ENGAGEMENT • CAREER HORIZON</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Left Contact Manifesto -->
+<div class="lg:col-span-6 space-y-6">
+<h2 class="text-4xl sm:text-6xl font-black tracking-tight text-neutral-900 uppercase leading-tight font-display">
+              Let's build<br/>
+<span class="text-brand-blue">something resilient.</span>
+</h2>
+<p class="text-base text-neutral-600 leading-relaxed max-w-xl">
+              I am open to high-impact software engineering roles, foundational AI systems engineering, and distributed backend opportunities where engineering rigor supersedes prompt-wrapper superficiality.
+            </p>
+<!-- Deployment Vectors -->
+<div class="pt-4 space-y-3 font-mono text-xs text-neutral-800">
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+<span>VECTOR 01: AI Systems &amp; Distributed Backend Engineer</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+<span>VECTOR 02: High-Performance Full-Stack Architect</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+<span>VECTOR 03: Autonomous Agent Runtimes &amp; Compilers</span>
+</div>
+</div>
+<!-- Direct Contact Nodes -->
+<div class="pt-6 border-t border-neutral-200 space-y-3 text-sm font-mono">
+<div>
+<span class="text-neutral-400 uppercase text-xs block">Direct Vector (Email):</span>
+<a class="text-neutral-900 font-bold hover:text-brand-blue transition-colors" href="mailto:contact@anilkumar.ai">contact@anilkumar.ai</a>
+</div>
+<div>
+<span class="text-neutral-400 uppercase text-xs block">Base Coordinate:</span>
+<span class="text-neutral-900 font-semibold">Kurnool, Andhra Pradesh, India [15.8281° N, 78.0373° E]</span>
+</div>
+</div>
+</div>
+<!-- Right: High-Fidelity Dispatch Transmitter Form -->
+<div class="lg:col-span-6">
+<div class="p-8 md:p-10 bg-white border border-neutral-200 rounded-2xl shadow-sm">
+<div class="flex items-center justify-between border-b border-neutral-200 pb-4 mb-6">
+<span class="text-xs font-mono uppercase tracking-widest text-neutral-700 font-bold">DISPATCH TRANSMITTER</span>
+<span class="text-[10px] font-mono bg-neutral-100 text-neutral-500 px-2 py-0.5 rounded">STATUS: READY</span>
+</div>
+<form action="#" class="space-y-5" method="POST" onsubmit="event.preventDefault(); alert('Transmission acknowledged. Anil will review your dispatch parameters.');">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div>
+<label class="block text-xs font-mono uppercase text-neutral-600 mb-1.5" for="caller-name">Identifier (Name)</label>
+<input class="w-full px-4 py-2.5 bg-[#FAFAFB] border border-neutral-300 rounded-lg text-sm text-neutral-900 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all" id="caller-name" placeholder="e.g. Elena Rostova" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-mono uppercase text-neutral-600 mb-1.5" for="caller-email">Return Vector (Email)</label>
+<input class="w-full px-4 py-2.5 bg-[#FAFAFB] border border-neutral-300 rounded-lg text-sm text-neutral-900 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all" id="caller-email" placeholder="elena@enterprise.com" required="" type="email"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-mono uppercase text-neutral-600 mb-1.5" for="deployment-context">Deployment Context</label>
+<select class="w-full px-4 py-2.5 bg-[#FAFAFB] border border-neutral-300 rounded-lg text-sm text-neutral-900 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all" id="deployment-context">
+<option value="fulltime">Full-Time Engineering Role</option>
+<option value="contract">Architectural Consultation / Contract</option>
+<option value="research">Academic / R&amp;D Collaboration</option>
+<option value="other">General Technical Inquiries</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-mono uppercase text-neutral-600 mb-1.5" for="specs-message">System Specifications / Message</label>
+<textarea class="w-full px-4 py-2.5 bg-[#FAFAFB] border border-neutral-300 rounded-lg text-sm text-neutral-900 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all" id="specs-message" placeholder="Outline your technical parameters, timeline, and stack requirements..." required="" rows="4"></textarea>
+</div>
+<button class="w-full py-3.5 px-6 rounded-lg bg-black text-white text-xs font-mono uppercase tracking-widest hover:bg-brand-blue transition-colors flex items-center justify-center gap-2 group font-semibold" type="submit">
+<span>Transmit Payload</span>
+<span class="transform group-hover:translate-x-1 transition-transform">→</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ContactAndDispatch -->
+</main>
+<!-- BEGIN: MainFooter -->
+<footer class="border-t border-neutral-200 bg-white py-12 text-neutral-500 text-xs">
+<div class="max-w-[1700px] mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-6">
+<!-- Brand & Copyright -->
+<div class="flex items-center gap-4">
+<span class="font-black text-black text-base select-none">CK</span>
+<span>© 2025 Chakali Anil Kumar. All systems deterministic.</span>
+</div>
+<!-- Footer Coordinates & Status -->
+<div class="font-mono text-[11px] flex flex-wrap items-center gap-4 text-neutral-600">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>NET: ONLINE</span>
+</span>
+<span>•</span>
+<span>15.8281° N, 78.0373° E</span>
+<span>•</span>
+<span>LATENCY: 12ms</span>
+</div>
+<!-- Back to Top Action -->
+<a class="text-neutral-900 hover:text-brand-blue font-mono uppercase tracking-wider flex items-center gap-1" href="#hero">
+<span>Back To Top</span>
+<span>↑</span>
+</a>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- Interactive Scripts: POW Trajectory Path Animation & Navigation Synch -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const powBtn = document.getElementById('look-what-ive-done-btn');
+    const path = document.getElementById('pow-trajectory-path');
+    const arrowhead = document.getElementById('pow-arrowhead');
+    const navPowItem = document.getElementById('nav-pow-item');
+    const triggerZone = document.getElementById('pow-trigger-zone');
+
+    function updateTrajectoryPath() {
+      if (!powBtn || !navPowItem || !path) return;
+      const btnRect = powBtn.getBoundingClientRect();
+      const navRect = navPowItem.getBoundingClientRect();
+
+      const startX = btnRect.right - (btnRect.width * 0.2);
+      const startY = btnRect.top + (btnRect.height * 0.5);
+      const endX = navRect.left + (navRect.width * 0.5);
+      const endY = navRect.bottom - 4;
+
+      const rightMarginX = Math.min(window.innerWidth - 30, startX + 380);
+      const midY = (startY + endY) * 0.45;
+
+      const d = `M ${startX} ${startY} C ${rightMarginX} ${startY - 40}, ${rightMarginX} ${midY}, ${startX + 100} ${endY + 80} C ${(startX + endX)/2} ${endY + 60}, ${endX + 30} ${endY + 40}, ${endX} ${endY}`;
+      
+      const svg = document.getElementById('pow-trajectory-svg');
+      if (svg) {
+        svg.setAttribute('viewBox', `0 0 ${window.innerWidth} ${window.innerHeight}`);
+      }
+      path.setAttribute('d', d);
+
+      const length = path.getTotalLength() || 2400;
+      path.style.strokeDasharray = length;
+      if (!path.classList.contains('drawn')) {
+        path.style.strokeDashoffset = length;
+      }
+      
+      if (arrowhead) {
+        arrowhead.setAttribute('transform', `translate(${endX - 218}, ${endY - 46})`);
+      }
+    }
+
+    let hasAnimated = false;
+    function triggerPowAnimation() {
+      updateTrajectoryPath();
+      path.classList.add('drawn');
+      path.style.strokeDashoffset = '0';
+      arrowhead.classList.add('drawn');
+      
+      setTimeout(() => {
+        if (navPowItem) {
+          navPowItem.classList.add('pow-highlight');
+          setTimeout(() => {
+            navPowItem.classList.remove('pow-highlight');
+          }, 2400);
+        }
+      }, 1700);
+    }
+
+    // Trigger on button interaction
+    if (powBtn) {
+      powBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        triggerPowAnimation();
+        setTimeout(() => {
+          const target = document.getElementById('opticglide');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        }, 1200);
+      });
+      powBtn.addEventListener('mouseenter', () => {
+        if (!hasAnimated) {
+          triggerPowAnimation();
+          hasAnimated = true;
+        }
+      });
+    }
+
+    // Trigger smoothly via IntersectionObserver when user scrolls down to the CTA
+    if (triggerZone && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !hasAnimated) {
+            triggerPowAnimation();
+            hasAnimated = true;
+          }
+        });
+      }, { threshold: 0.35 });
+      observer.observe(triggerZone);
+    }
+
+    window.addEventListener('resize', () => {
+      if (path && path.classList.contains('drawn')) {
+        updateTrajectoryPath();
+      }
+    });
+  });
+</script>
+</body></html>

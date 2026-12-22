@@ -1,0 +1,28 @@
+Resume placeholder
+
+This project does not include a resume asset, so this placeholder file intentionally serves as a clearly labeled download fallback.
+How to Run This Project
+
+Because this is a static frontend site with a local JSON data file (assets/leetcode.json), running it over a local HTTP server is recommended (so fetch('assets/leetcode.json') works without browser file:// restrictions):
+
+Python Local Server (Recommended)
+
+powershell
+cd "C:\Users\ANIL KUMAR\OneDrive\Desktop\proofofwork"
+python -m http.server 8000
+
+Open http://localhost:8000 in your browser (Ctrl + C to stop).
+
+Node.js Local Server (Alternative)
+
+powershell
+cd "C:\Users\ANIL KUMAR\OneDrive\Desktop\proofofwork"
+npx serve .
+
+VS Code Live Server
+
+Right-click index.html → Open with Live Server.
+
+Direct File Open (Quick Preview)
+
+Double-click index.html to open directly in Chrome/Edge (the LeetCode section still renders using embedded fallback data and live proxy fetch).
