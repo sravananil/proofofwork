@@ -1,29 +1,25 @@
 {
   "username": "CAnilkumar",
   "profileUrl": "https://leetcode.com/u/CAnilkumar/",
-  "updatedAt": "2026-12-13T14:55:00.000Z",
-  "totalSolved": 87,
-  "totalQuestions": 4142,
-  "easySolved": 64,
-  "easyTotal": 980,
-  "mediumSolved": 20,
-  "mediumTotal": 2162,
-  "hardSolved": 3,
-  "hardTotal": 1000,
-  "ranking": 1942563,
+  "updatedAt": "2026-12-22T18:50:22.699Z",
+  "totalSolved": 95,
+  "totalQuestions": 4152,
+  "easySolved": 70,
+  "easyTotal": 982,
+  "mediumSolved": 21,
+  "mediumTotal": 2166,
+  "hardSolved": 4,
+  "hardTotal": 1004,
+  "ranking": 1825717,
   "streak": 7,
   "totalActiveDays": 61,
   "contest": {
     "attended": 3,
     "rating": 1388,
-    "globalRanking": 773744,
-    "topPercentage": 86.57
+    "globalRanking": 774078,
+    "topPercentage": 86.55
   },
   "submissionCalendar": {
-    "1765929600": 1,
-    "1766188800": 1,
-    "1766275200": 1,
-    "1766361600": 3,
     "1766534400": 1,
     "1766707200": 1,
     "1766793600": 1,
@@ -80,38 +76,42 @@
     "1795046400": 2,
     "1796860800": 3,
     "1797033600": 1,
-    "1797120000": 1
+    "1797120000": 1,
+    "1797206400": 2,
+    "1797292800": 5,
+    "1797552000": 2,
+    "1797724800": 1
   },
   "recentSubmissions": [
     {
-      "title": "Longest Substring Without Repeating Characters",
-      "titleSlug": "longest-substring-without-repeating-characters",
-      "timestamp": "1797137570"
+      "title": "Total Character Score",
+      "titleSlug": "total-character-score",
+      "timestamp": "1797740151"
     },
     {
-      "title": "K-Step Array Simulation",
-      "titleSlug": "k-step-array-simulation",
-      "timestamp": "1797086466"
+      "title": "Divisible and Non-divisible Sums Difference",
+      "titleSlug": "divisible-and-non-divisible-sums-difference",
+      "timestamp": "1797572091"
     },
     {
-      "title": "Plus One",
-      "titleSlug": "plus-one",
-      "timestamp": "1796913002"
+      "title": "Number of Sub-arrays With Odd Sum",
+      "titleSlug": "number-of-sub-arrays-with-odd-sum",
+      "timestamp": "1797570836"
     },
     {
-      "title": "Valid Parentheses",
-      "titleSlug": "valid-parentheses",
-      "timestamp": "1796912190"
+      "title": "Count Integers With Even Digit Sum",
+      "titleSlug": "count-integers-with-even-digit-sum",
+      "timestamp": "1797343850"
     },
     {
-      "title": "Two Sum",
-      "titleSlug": "two-sum",
-      "timestamp": "1796910602"
+      "title": "Find Numbers with Even Number of Digits",
+      "titleSlug": "find-numbers-with-even-number-of-digits",
+      "timestamp": "1797342728"
     },
     {
-      "title": "Longest Consecutive Sequence",
-      "titleSlug": "longest-consecutive-sequence",
-      "timestamp": "1795100407"
+      "title": "Count of Smaller Numbers After Self",
+      "titleSlug": "count-of-smaller-numbers-after-self",
+      "timestamp": "1797317367"
     }
   ]
 }
