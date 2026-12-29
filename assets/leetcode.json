@@ -1,7 +1,7 @@
 {
   "username": "CAnilkumar",
   "profileUrl": "https://leetcode.com/u/CAnilkumar/",
-  "updatedAt": "2026-12-29T14:38:54.650Z",
+  "updatedAt": "2026-12-29T23:10:46.535Z",
   "totalSolved": 95,
   "totalQuestions": 4157,
   "easySolved": 70,
@@ -12,7 +12,7 @@
   "hardTotal": 1006,
   "ranking": 1830853,
   "streak": 7,
-  "totalActiveDays": 57,
+  "totalActiveDays": 56,
   "contest": {
     "attended": 3,
     "rating": 1388,
@@ -20,7 +20,6 @@
     "topPercentage": 86.51
   },
   "submissionCalendar": {
-    "1766966400": 2,
     "1767052800": 4,
     "1767225600": 1,
     "1767312000": 2,
